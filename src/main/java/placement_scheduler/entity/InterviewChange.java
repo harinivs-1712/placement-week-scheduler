@@ -13,37 +13,46 @@ public class InterviewChange {
     private Long changeId;
 
     @ManyToOne
-    @JoinColumn(name = "replan_id", nullable = false)
-    private ReplanRun replanRun;
-
-    @ManyToOne
     @JoinColumn(name = "interview_id", nullable = false)
     private Interview interview;
 
+    @Column(name = "old_day")
     private Integer oldDay;
 
-    private Integer newDay;
-
+    @Column(name = "old_start_time")
     private LocalTime oldStartTime;
 
-    private LocalTime newStartTime;
-
+    @Column(name = "old_end_time")
     private LocalTime oldEndTime;
 
-    private LocalTime newEndTime;
-
-    private Long oldRoomId;
-
-    private Long newRoomId;
-
+    @Column(name = "old_panel_id")
     private Long oldPanelId;
 
+    @Column(name = "old_room_id")
+    private Long oldRoomId;
+
+    @Column(name = "new_day")
+    private Integer newDay;
+
+    @Column(name = "new_start_time")
+    private LocalTime newStartTime;
+
+    @Column(name = "new_end_time")
+    private LocalTime newEndTime;
+
+    @Column(name = "new_panel_id")
     private Long newPanelId;
 
-    @Column(nullable = false, length = 30)
+    @Column(name = "new_room_id")
+    private Long newRoomId;
+
+    @Column(name = "change_type", nullable = false, length = 100)
     private String changeType;
 
-    @Column(nullable = false)
+    @Column(name = "replan_id")
+    private Long replanId;
+
+    @Column(name = "changed_at", nullable = false)
     private LocalDateTime changedAt;
 
     public InterviewChange() {
@@ -55,14 +64,6 @@ public class InterviewChange {
 
     public void setChangeId(Long changeId) {
         this.changeId = changeId;
-    }
-
-    public ReplanRun getReplanRun() {
-        return replanRun;
-    }
-
-    public void setReplanRun(ReplanRun replanRun) {
-        this.replanRun = replanRun;
     }
 
     public Interview getInterview() {
@@ -81,28 +82,12 @@ public class InterviewChange {
         this.oldDay = oldDay;
     }
 
-    public Integer getNewDay() {
-        return newDay;
-    }
-
-    public void setNewDay(Integer newDay) {
-        this.newDay = newDay;
-    }
-
     public LocalTime getOldStartTime() {
         return oldStartTime;
     }
 
     public void setOldStartTime(LocalTime oldStartTime) {
         this.oldStartTime = oldStartTime;
-    }
-
-    public LocalTime getNewStartTime() {
-        return newStartTime;
-    }
-
-    public void setNewStartTime(LocalTime newStartTime) {
-        this.newStartTime = newStartTime;
     }
 
     public LocalTime getOldEndTime() {
@@ -113,12 +98,12 @@ public class InterviewChange {
         this.oldEndTime = oldEndTime;
     }
 
-    public LocalTime getNewEndTime() {
-        return newEndTime;
+    public Long getOldPanelId() {
+        return oldPanelId;
     }
 
-    public void setNewEndTime(LocalTime newEndTime) {
-        this.newEndTime = newEndTime;
+    public void setOldPanelId(Long oldPanelId) {
+        this.oldPanelId = oldPanelId;
     }
 
     public Long getOldRoomId() {
@@ -129,20 +114,28 @@ public class InterviewChange {
         this.oldRoomId = oldRoomId;
     }
 
-    public Long getNewRoomId() {
-        return newRoomId;
+    public Integer getNewDay() {
+        return newDay;
     }
 
-    public void setNewRoomId(Long newRoomId) {
-        this.newRoomId = newRoomId;
+    public void setNewDay(Integer newDay) {
+        this.newDay = newDay;
     }
 
-    public Long getOldPanelId() {
-        return oldPanelId;
+    public LocalTime getNewStartTime() {
+        return newStartTime;
     }
 
-    public void setOldPanelId(Long oldPanelId) {
-        this.oldPanelId = oldPanelId;
+    public void setNewStartTime(LocalTime newStartTime) {
+        this.newStartTime = newStartTime;
+    }
+
+    public LocalTime getNewEndTime() {
+        return newEndTime;
+    }
+
+    public void setNewEndTime(LocalTime newEndTime) {
+        this.newEndTime = newEndTime;
     }
 
     public Long getNewPanelId() {
@@ -153,12 +146,28 @@ public class InterviewChange {
         this.newPanelId = newPanelId;
     }
 
+    public Long getNewRoomId() {
+        return newRoomId;
+    }
+
+    public void setNewRoomId(Long newRoomId) {
+        this.newRoomId = newRoomId;
+    }
+
     public String getChangeType() {
         return changeType;
     }
 
     public void setChangeType(String changeType) {
         this.changeType = changeType;
+    }
+
+    public Long getReplanId() {
+        return replanId;
+    }
+
+    public void setReplanId(Long replanId) {
+        this.replanId = replanId;
     }
 
     public LocalDateTime getChangedAt() {
